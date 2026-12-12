@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ELXOLDING — учебно-лабораторное оборудование</title>
+  <meta name="description" content="ELXOLDING производит и поставляет учебно-лабораторное оборудование, мебель и наглядные пособия для кабинетов химии, физики и биологии по всему Узбекистану.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="preload" as="image" href="img/poster.webp">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Длина прокрутки главного экрана задаётся высотой .hero (css/style.css) -->
+<div class="hero" id="hero">
+  <section class="stage" aria-label="Главный экран ELXOLDING">
+
+    <!-- Видеофон: MP4, где каждый кадр ключевой; кадр выбирается по прокрутке -->
+    <video class="stage__video" id="video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="img/poster.webp" aria-hidden="true" tabindex="-1"></video>
+    <div class="stage__scrim stage__scrim--side"></div>
+    <div class="stage__scrim stage__scrim--edges"></div>
+
+    <header class="header">
+      <a class="logo" href="#" aria-label="ELXOLDING — главная">
+        <span class="logo__word">ELXOLDING</span>
+        <span class="logo__tag">НПО</span>
+      </a>
+      <nav class="nav hide-sm" aria-label="Основная навигация">
+        <button type="button" class="nav__link" data-jump="0.19">Каталог</button>
+        <button type="button" class="nav__link" data-jump="1">О компании</button>
+        <button type="button" class="nav__link" data-jump="1">Контакты</button>
+      </nav>
+      <div class="header__right">
+        <a class="header__phone hide-sm" href="tel:+998933305000">(93) 330-50-00</a>
+        <button type="button" class="btn btn--sm" data-jump="1">Связаться</button>
+      </div>
+    </header>
+
+    <!-- 00 — Вход -->
+    <div class="chapter-pos">
+      <div class="chapter chapter--intro" data-chapter="0">
+        <p class="eyebrow">НПО ELXOLDING · Самарканд</p>
+        <h1 class="title">Наука начинается с оборудования</h1>
+        <p class="lead hide-sm">Производим и поставляем учебно-лабораторное оборудование, мебель и наглядные пособия для кабинетов химии, физики и биологии — по всему Узбекистану.</p>
+        <div class="actions">
+          <button type="button" class="btn" data-jump="0.19">Смотреть каталог
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M6 13l6 6 6-6"/></svg>
+          </button>
+          <a class="btn btn--ghost" href="tel:+998933305000">Позвонить</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 01 — Химия -->
+    <div class="chapter-pos">
+      <div class="chapter" data-chapter="1">
+        <p class="eyebrow"><span class="accent">01</span><span>/ 03 · Каталог</span></p>
+        <h2 class="subtitle">Кабинет химии</h2>
+        <p class="lead lead--sm hide-sm">Посуда, приборы и реактивы для демонстрационных опытов и лабораторных работ.</p>
+        <ul class="list">
+          <li>Общелабораторное оборудование и принадлежности</li>
+          <li>Наборы посуды и принадлежностей</li>
+          <li>Приборы демонстрационные и лабораторные</li>
+          <li>Посуда из стекла, фарфора и пластика</li>
+          <li>Наборы химических реактивов</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 02 — Физика -->
+    <div class="chapter-pos">
+      <div class="chapter" data-chapter="2">
+        <p class="eyebrow"><span class="accent">02</span><span>/ 03 · Каталог</span></p>
+        <h2 class="subtitle">Кабинет физики</h2>
+        <p class="lead lead--sm hide-sm">Приборы для опытов по механике, электричеству, оптике и астрономии.</p>
+        <ul class="list">
+          <li>Приборы общего пользования</li>
+          <li>Механика и акустика</li>
+          <li>Молекулярная физика</li>
+          <li>Электричество</li>
+          <li>Оптика</li>
+          <li>Астрономия</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 03 — Биология -->
+    <div class="chapter-pos">
+      <div class="chapter" data-chapter="3">
+        <p class="eyebrow"><span class="accent">03</span><span>/ 03 · Каталог</span></p>
+        <h2 class="subtitle">Кабинет биологии</h2>
+        <p class="lead lead--sm hide-sm">Модели, скелеты, препараты и коллекции — наглядность, которую можно рассмотреть вблизи.</p>
+        <ul class="list">
+          <li>Модели барельефные, объёмные и аппликации</li>
+          <li>Скелеты</li>
+          <li>Влажные и натуральные препараты</li>
+          <li>Коллекции и гербарии</li>
+          <li>Микропрепараты</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- 04 — Ваш партнёр -->
+    <div class="chapter-pos">
+      <div class="chapter chapter--final" data-chapter="4">
+        <p class="eyebrow"><span class="accent">04</span><span>Ваш партнёр</span></p>
+        <h2 class="subtitle subtitle--final">Работаем по всему Узбекистану</h2>
+        <p class="lead lead--sm hide-sm">От крупных городов до самых удалённых населённых пунктов. Кроме естественных наук — наглядные пособия по математике, черчению, родному и иностранным языкам.</p>
+        <div class="values hide-sm">
+          <div class="value"><span class="value__key">Быстро</span><span class="value__text">Оперативные поставки в любой регион</span></div>
+          <div class="value"><span class="value__key">Качественно</span><span class="value__text">Продукция сертифицирована по действующим стандартам</span></div>
+          <div class="value"><span class="value__key">Надёжно</span><span class="value__text">Гарантия на товары</span></div>
+        </div>
+        <div class="contacts">
+          <a class="btn btn--mono" href="tel:+998933305000">(93) 330-50-00</a>
+          <a class="contacts__mail" href="mailto:elxolding@bk.ru">elxolding@bk.ru</a>
+          <span class="contacts__addr">Самарканд, ул. Гагарина, 36</span>
+        </div>
+        <p class="phones hide-sm">+998 66 234-01-51 · 234-01-21 · 234-25-04 · 234-37-63</p>
+      </div>
+    </div>
+
+    <!-- Навигация по разделам справа -->
+    <nav class="rail hide-sm" aria-label="Разделы главного экрана">
+      <ol class="rail__list">
+        <li><button type="button" class="rail__btn" data-jump="0" data-rail="0"><span class="rail__num">00</span><span>Вход</span></button></li>
+        <li><button type="button" class="rail__btn" data-jump="0.19" data-rail="1"><span class="rail__num">01</span><span>Химия</span></button></li>
+        <li><button type="button" class="rail__btn" data-jump="0.475" data-rail="2"><span class="rail__num">02</span><span>Физика</span></button></li>
+        <li><button type="button" class="rail__btn" data-jump="0.735" data-rail="3"><span class="rail__num">03</span><span>Биология</span></button></li>
+        <li><button type="button" class="rail__btn" data-jump="1" data-rail="4"><span class="rail__num">04</span><span>Партнёр</span></button></li>
+      </ol>
+      <div class="rail__track"><div class="rail__fill" id="railFill"></div></div>
+    </nav>
+
+    <!-- Нижняя строка: подсказка и счётчик кадров -->
+    <div class="hud hide-sm">
+      <div class="hud__cue" id="cue">
+        <svg width="16" height="24" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="1" y="1" width="14" height="22" rx="7"/><line class="hud__dot" x1="8" y1="6" x2="8" y2="9" stroke-linecap="round"/></svg>
+        <span>Прокрутите — камера пройдёт по лаборатории</span>
+      </div>
+      <div class="hud__meta">
+        <span id="loadLabel"></span>
+        <span>Кадр <span id="frameNo">001</span> / <span id="frameTotal">800</span></span>
+      </div>
+    </div>
+
+  </section>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

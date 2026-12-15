@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500&family=Onest:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-  <link rel="preload" as="image" href="img/poster.webp">
+  <link rel="preload" as="image" href="img/seq/f_001.webp">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -17,8 +17,8 @@
 <div class="hero" id="hero">
   <section class="stage" aria-label="Главный экран ELXOLDING">
 
-    <!-- Видеофон: MP4, где каждый кадр ключевой; кадр выбирается по прокрутке -->
-    <video class="stage__video" id="video" muted playsinline preload="auto" disablepictureinpicture disableremoteplayback poster="img/poster.webp" aria-hidden="true" tabindex="-1"></video>
+    <!-- Фон: последовательность кадров, кадр выбирается по прокрутке -->
+    <img class="stage__video" id="seq" src="img/seq/f_001.webp" alt="" aria-hidden="true" draggable="false">
     <div class="stage__scrim stage__scrim--side"></div>
     <div class="stage__scrim stage__scrim--edges"></div>
 
@@ -142,7 +142,7 @@
       </div>
       <div class="hud__meta">
         <span id="loadLabel"></span>
-        <span>Кадр <span id="frameNo">001</span> / <span id="frameTotal">800</span></span>
+        <span>Кадр <span id="frameNo">001</span> / <span id="frameTotal">324</span></span>
       </div>
     </div>
 

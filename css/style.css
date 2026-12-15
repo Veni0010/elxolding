@@ -1,4 +1,4 @@
-/* ELXOLDING — главный экран со скролл-фоном (image sequence) */
+/* ELXOLDING — главный экран со скролл-видеофоном */
 
 :root {
   --accent: #5ab8ff;        /* акцентный цвет: кнопки, номера разделов, полоска прогресса */
@@ -36,7 +36,7 @@ a:hover { color: #fff; }
 
 .hero {
   position: relative;
-  height: 640vh;                    /* длина прокрутки: больше — медленнее идёт фон */
+  height: 640vh;                    /* длина прокрутки: больше — медленнее идёт видео */
 }
 
 .stage {
@@ -57,8 +57,6 @@ a:hover { color: #fff; }
   object-position: 60% 50%;      /* какая часть кадра остаётся в центре на узких экранах */
   pointer-events: none;
   background: var(--bg);
-  user-select: none;
-  -webkit-user-drag: none;
 }
 
 .stage__scrim { position: absolute; inset: 0; pointer-events: none; }

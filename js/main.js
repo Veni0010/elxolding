@@ -2,17 +2,17 @@
 (() => {
   'use strict';
 
-  // ---------- Настройки ----------
-  const VIDEO_SRC = 'video/lab-scroll.mp4';
-  const VIDEO_SRC_MOBILE = 'video/lab-scroll-mobile.mp4';
-  const FPS = 30;            // частота кадров видео (для мобильного файла — 12)
-  const INERTIA = 0.12;      // 0.04 — очень плавно, 1 — без сглаживания
-
   // ---------- Определение мобильного ----------
   const isMobile =
     matchMedia('(pointer: coarse)').matches ||
     window.innerWidth < 760 ||
     /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+
+  // ---------- Настройки ----------
+  const VIDEO_SRC = 'video/lab-scroll.mp4';
+  const VIDEO_SRC_MOBILE = 'video/lab-scroll-mobile.mp4';
+  const FPS = isMobile ? 12 : 30;   // мобильный файл — 12 fps, десктопный — 30
+  const INERTIA = 0.12;             // 0.04 — очень плавно, 1 — без сглаживания
 
   // ---------- Появление и исчезновение глав (доля прокрутки 0…1) ----------
   const sm = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };

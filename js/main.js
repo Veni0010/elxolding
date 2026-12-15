@@ -1,12 +1,13 @@
-/* ELXOLDING — скролл-видеофон: MP4 (каждый кадр ключевой), кадр выбирается по прокрутке */
+/* ELXOLDING — скролл-фон: image sequence, кадр выбирается по прокрутке */
 (() => {
   'use strict';
 
   // ---------- Настройки ----------
-  const VIDEO_SRC = 'video/lab-scroll.mp4';
-  const VIDEO_SRC_MOBILE = 'video/lab-scroll-mobile.mp4'; // если есть — используем на мобильных
-  const FPS = 30;            // частота кадров видео (для мобильного файла поменяйте на 15)
-  const INERTIA = 0.12;      // 0.04 — очень плавно, 1 — без сглаживания
+  const SEQ_COUNT = 324;                 // число кадров в img/seq (ls img/seq | wc -l)
+  const SEQ_EXT = 'webp';                // 'webp' или 'jpg'
+  const SEQ_PATH = (i) => `img/seq/f_${String(i + 1).padStart(3, '0')}.${SEQ_EXT}`;
+  const CONCURRENCY = 6;                 // сколько кадров грузить параллельно
+  const INERTIA = 0.12;                  // 0.04 — очень плавно, 1 — без сглаживания
 
   // ---------- Определение мобильного ----------
   const isMobile =
@@ -28,7 +29,7 @@
 
   // ---------- Элементы ----------
   const hero = document.getElementById('hero');
-  const video = document.getElementById('video');
+  const seqEl = document.getElementById('seq');
   const chapterEls = CHAPTERS.map((_, i) => document.querySelector(`[data-chapter="${i}"]`));
   const railBtns = [...document.querySelectorAll('[data-rail]')];
   const railFill = document.getElementById('railFill');
@@ -38,7 +39,7 @@
   const cue = document.getElementById('cue');
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  let frameCount = 800;
+  const frameCount = SEQ_COUNT;
   frameTotal.textContent = String(frameCount);
 
   // ---------- Прокрутка ----------
@@ -62,89 +63,48 @@
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
 
-  // ---------- Видео ----------
-  let ready = false, lastFrame = -1;
-  let seekPending = false;          // ждём завершения предыдущего seek
-  let lastSeekTime = 0;             // троттлинг seek на мобильных
-  const MIN_SEEK_INTERVAL = isMobile ? 66 : 0; // ~15 Гц на мобильных
+  // ---------- Image sequence: предзагрузка ----------
+  const cache = new Array(SEQ_COUNT);
+  let loaded = 0;
+  let nextToLoad = 0;
 
-  video.muted = true;
-  video.playsInline = true;
-  video.setAttribute('playsinline', '');
-  video.setAttribute('webkit-playsinline', '');
-
-  video.addEventListener('seeked', () => {
-    seekPending = false;
-  });
-
-  video.addEventListener('loadedmetadata', () => {
-    // Для мобильного файла FPS может отличаться — уточняем по факту,
-    // но безопаснее задать вручную. Здесь оставляем глобальный FPS.
-    frameCount = Math.max(1, Math.round(video.duration * FPS));
-    frameTotal.textContent = String(frameCount);
-    ready = true;
-    lastFrame = -1;
-    seekPending = false;
-    // «будим» декодер (нужно iOS Safari), затем сразу ставим на паузу
-    const pr = video.play();
-    if (pr && pr.then) pr.then(() => video.pause()).catch(() => {});
-    else video.pause();
-  });
-
-  // Загрузка источника
-  if (isMobile) {
-    // На мобильных — прямой src без fetch/Blob, чтобы не убить память.
-    video.preload = 'metadata';
-    // Если есть отдельный лёгкий файл — используем его, иначе основной.
-    // Проверку наличия делаем лениво: просто пробуем мобильный, при ошибке — основной.
-    video.src = VIDEO_SRC_MOBILE;
-    video.addEventListener('error', function onErr() {
-      video.removeEventListener('error', onErr);
-      video.src = VIDEO_SRC;
-    });
-  } else {
-    // Десктоп: грузим целиком в память, чтобы перемотка не ждала сеть.
-    video.preload = 'auto';
-    (async () => {
-      try {
-        const res = await fetch(VIDEO_SRC);
-        if (!res.ok || !res.body) throw new Error('fetch');
-        const total = Number(res.headers.get('Content-Length')) || 0;
-        const reader = res.body.getReader();
-        const chunks = [];
-        let got = 0;
-        for (;;) {
-          const { done, value } = await reader.read();
-          if (done) break;
-          chunks.push(value);
-          got += value.length;
-          if (total) loadLabel.textContent = `Загрузка ${Math.round((got / total) * 100)}%`;
+  const loadNext = () => {
+    if (nextToLoad >= SEQ_COUNT) return;
+    const i = nextToLoad++;
+    const img = new Image();
+    img.decoding = 'async';
+    img.onload = img.onerror = () => {
+      loaded++;
+      if (loadLabel) {
+        if (loaded < SEQ_COUNT) {
+          loadLabel.textContent = `Загрузка ${Math.round((loaded / SEQ_COUNT) * 100)}%`;
+        } else {
+          loadLabel.textContent = '';
         }
-        video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
-      } catch (e) {
-        video.src = VIDEO_SRC;
       }
-      loadLabel.textContent = '';
-    })();
-  }
+      loadNext();
+    };
+    img.src = SEQ_PATH(i);
+    cache[i] = img;
+  };
+  for (let k = 0; k < CONCURRENCY; k++) loadNext();
 
+  // ---------- Показ кадра ----------
+  let lastFrame = -1;
   const seek = (p) => {
-    if (!ready) return;
-    if (seekPending) return;                       // ждём завершения предыдущего
-    if (video.seeking) return;                    // дублирующая защита
-    const now = performance.now();
-    if (now - lastSeekTime < MIN_SEEK_INTERVAL) return; // троттлинг на мобильных
-    const f = Math.min(frameCount - 1, Math.max(0, Math.round(p * (frameCount - 1))));
+    const f = Math.min(SEQ_COUNT - 1, Math.max(0, Math.round(p * (SEQ_COUNT - 1))));
     if (f === lastFrame) return;
     lastFrame = f;
-    lastSeekTime = now;
-    seekPending = true;
-    const t = (f + 0.5) / FPS;                    // середина кадра — без промаха на соседний
-    if (typeof video.fastSeek === 'function') video.fastSeek(t);
-    else video.currentTime = t;
+    const img = cache[f];
+    if (img && img.complete && img.naturalWidth) {
+      seqEl.src = img.src;
+    } else {
+      // Кадр ещё не догрузился — подставляем напрямую, браузер догрузит
+      seqEl.src = SEQ_PATH(f);
+    }
   };
 
-  // ---------- Интерфейс поверх видео ----------
+  // ---------- Интерфейс поверх фона ----------
   const updateUI = (p) => {
     CHAPTERS.forEach((c, i) => {
       const el = chapterEls[i];
@@ -164,7 +124,7 @@
 
   // ---------- Цикл ----------
   const tick = () => {
-    // На мобильных — без сглаживания, идём строго за скроллом
+    // На мобильных — без сглаживания: кадры меняются мгновенно, лаг не нужен
     const k = reduceMotion || isMobile ? 1 : INERTIA;
     const d = target - cur;
     if (Math.abs(d) > 0.00004) cur += d * k;
@@ -177,5 +137,7 @@
 
   onScroll();
   cur = target;
+  // Первый кадр — сразу
+  if (cache[0] && cache[0].complete) seqEl.src = cache[0].src;
   requestAnimationFrame(tick);
 })();
